@@ -72,10 +72,13 @@ main{
     line-height: 0;
 }
 
-video{
+#display iframe{
+    display: block;
     width: 30%;
     height: auto;
-    object-fit: cover;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    border: 0;
 }
 
 #caption, #caption-title{
@@ -115,11 +118,13 @@ video{
     height: auto;
 }
 
-#caption-img video{
+#caption-img iframe{
     display: block;
     width: 100%;
     height: auto;
-    object-fit: cover;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 .english, .number, .punctuation, .symbol{
@@ -200,7 +205,7 @@ footer{
         grid-row: 1;
     }
 
-    #display video{
+    #display iframe{
         width: 100%;
         max-width: 480px;
         height: auto;
