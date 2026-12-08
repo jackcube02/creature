@@ -1,0 +1,241 @@
+@font-face{
+    font-family: 'seMyung';
+    src: url('data/font/seMyung.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    /* 한글만 세명조. 숫자와 문장부호는 Palatino 사용 */
+    unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+FFA0-FFDC;
+}
+
+:root{
+    /* 음수 = 위로, 양수 = 아래로. px 또는 em 단위 사용 */
+    --english-y: 0em;       /* 영문과 기타 문자 */
+    --number-y: 0em;        /* 숫자 */
+    --number-size: 0.9em;  /* 본문 숫자 크기: 1em = 100%, 0.9em = 90% */
+    --punctuation-y: 0em;   /* 모든 문장부호의 공통값 */
+    --symbol-y: 0em;        /* ×, + 등 기호의 공통값 */
+
+    /* var(...) 전체를 수치로 바꾸면 해당 문자만 조정. 예: --period-y: -2px; */
+    --period-y: 2px;      /* . */
+    --comma-y: 2px;       /* , */
+    --question-y: 1px;    /* ? */
+    --exclamation-y: 1px; /* ! */
+    --colon-y: -1px;       /* : */
+    --semicolon-y: -1px;   /* ; */
+    --quote-y: var(--punctuation-y);       /* ‘ ’ “ ” ' " */
+    --book-bracket-y: 0.9px;               /* 《 》만: 음수 = 위로, 양수 = 아래로 */
+    --bracket-y: -1px;     /* 나머지 괄호: ( ) [ ] 등 */
+    --dash-y: var(--punctuation-y);        /* - – — */
+    --ellipsis-y: var(--punctuation-y);    /* … */
+    --multiply-y: var(--symbol-y);        /* × */
+}
+
+html, body{
+    margin: 0;
+    padding: 0;
+    font-family: 'seMyung', 'palatino-linotype', 'Palatino', serif;
+}
+
+body{
+    background-color: black;
+}
+
+#wrap{
+    margin: 15px;
+}
+
+header{
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    color: red;
+    font-size: 8rem;
+    line-height: 1;
+    text-box: trim-both cap text;
+    text-align: center;
+    font-kerning: normal;
+}
+
+main{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+#display{
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 30px;
+    text-align: center;
+    line-height: 0;
+}
+
+video{
+    width: 30%;
+    height: auto;
+    object-fit: cover;
+}
+
+#caption, #caption-title{
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 100px;
+    color: red;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    font-kerning: normal;
+    letter-spacing: -0.05rem;
+    word-spacing: 0.05rem;
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+#caption{
+    grid-column: 1;
+}
+
+#caption-title{
+    grid-column: 3;
+    /* 이 영역만 다르게 맞추려면 여기에 --english-y: -0.05em; 등 추가 */
+}
+
+#caption-img{
+    grid-column: 4;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 100px;
+}
+
+#caption-img img{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#caption-img video{
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.english, .number, .punctuation, .symbol{
+    position: relative;
+    font-family: 'palatino-linotype', 'Palatino', serif;
+}
+
+.english{
+    top: var(--english-y);
+}
+
+.number{
+    font-size: var(--number-size);
+    top: var(--number-y);
+}
+
+.punctuation{
+    top: var(--offset, var(--punctuation-y));
+}
+
+.symbol{
+    top: var(--offset, var(--symbol-y));
+}
+
+#caption a, #caption-title a{
+    color: inherit;
+    text-decoration: none;
+}
+
+#caption a:hover, #caption-title a:hover{
+    text-decoration: underline;
+}
+
+footer{
+    width: fit-content;
+    max-width: 100%;
+    margin: 100px auto 0;
+    color: red;
+    font-size: 3rem;
+    line-height: 1;
+    text-align: center;
+    font-kerning: normal;
+}
+
+#footer-title{
+    text-box: trim-both cap text;
+}
+
+#clock{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    width: fit-content;
+    max-width: 100%;
+    margin: auto 0;
+    font-size: 2rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+#clock .unit{
+    display: block;
+    margin-top: 5px;
+}
+
+/* 화면 폭 900px 이하: 1단 배치 */
+@media (max-width: 900px){
+    header{
+        font-size: clamp(3rem, 20vw, 8rem);
+    }
+
+    main{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    #display{
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #display video{
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+    }
+
+    #caption-title, #caption-img, #caption{
+        grid-column: 1;
+        margin-top: 0;
+    }
+
+    #caption-title{
+        grid-row: 2;
+        margin-top: 20px;
+    }
+
+    #caption-img{
+        grid-row: 3;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #caption{
+        grid-row: 4;
+    }
+
+    footer{
+        font-size: clamp(1.5rem, 8vw, 3rem);
+    }
+
+    #clock{
+        gap: clamp(10px, 4vw, 30px);
+        margin: 15px auto 0;
+        font-size: clamp(1.25rem, 6vw, 2rem);
+    }
+}
